@@ -3,6 +3,15 @@
 Material engineering decisions and delivery history. Older records retain the scope and
 publication status at their recorded date; they are not current runtime documentation.
 
+## Prepared EMV result-display copy — 2026-11-20
+
+Prepare guide wording for aligned application fields and full-PAN Summary. Replace the masking
+claim in both local privacy mirrors with wording covering visible captured values and Redacted
+report omission. Keep all URLs, anchors, effective dates and existing media unchanged. This is
+unpublished preparation for the corresponding app update; the Analyzer roadmap retains the
+required screenshot refresh and release/publication gate. See the
+[local checks](verification.md#prepared-emv-result-display-copy--2026-11-20).
+
 ## EMV maintenance guide publication — 2026-11-20
 
 Publish the owner-approved guide from `9e56f56` through the existing GitHub Pages deployment.

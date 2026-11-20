@@ -4,6 +4,20 @@ Repeatable validation procedures and retained execution evidence. Dated checkpoi
 their own stage, not a current capability promise. The technical contract remains authoritative;
 software checks, physical interoperability and host/certification acceptance are different gates.
 
+## Prepared EMV result-display copy — 2026-11-20
+
+The owner requests full-PAN Summary without an eye action and aligned result parameters in EMV.
+Prepare the matching developer-guide and privacy wording locally. Guide text describes the
+classification/identity order, responsive fields and full visible number. Both policy mirrors
+state that card data can be visible in Summary/details/Full evidence and that Redacted reports
+omit card-derived values. Preserve policy effective dates, all destinations/anchors, HCE pages,
+trace schemas/downloads, and published screenshots/captions that still depict the older UI.
+
+`python3 tools/check_site.py` passes for 7 HTML pages, 135 local references, four profile envelopes
+and both privacy mirrors. All 52 site-checker tests pass. Do not push or deploy this preparation;
+regenerate the affected app/store images and publish matching content with the corresponding
+app release. No next application version or broader scope is assigned here.
+
 <a id="emv-021-guide-publication"></a>
 ## EMV maintenance guide publication — 2026-11-20
 

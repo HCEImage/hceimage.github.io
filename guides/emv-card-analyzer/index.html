@@ -127,7 +127,10 @@
                 <strong>Product</strong> identifies a known AID prefix and appears separately. For card number and
                 expiry, Summary uses the dedicated tags when available and can fill a missing field from valid
                 Track 2 equivalent data.</p>
-            <p>Open <strong>Details</strong> beside an application to expand its identity and reading progress.
+            <p>Each application starts with Payment scheme and any Product or Mode, followed by AID, RID,
+                the full Card number and Expiration date. Labels and values align in columns and stack
+                on narrow screens or at large text sizes. Full reports use the same identity order.</p>
+            <p>Open <strong>Details</strong> beside an application to expand its original labels and reading progress.
                 Scroll below the result summary and optional note to <strong>APDU exchange</strong>.
                 Open an exchange to inspect its raw command and response with contextual decoding of
                 command headers, status words, BER-TLV and DOL fields. When the captured SELECT exchanges
@@ -234,9 +237,9 @@
         </section>
         <section aria-labelledby="data-safety">
             <h2 id="data-safety">Handle captured card data carefully</h2>
-            <p>Analyze only cards you are authorized to inspect. Summary masks the card number until you
-                reveal it. APDU details, decoded tags, clipboard copies and Full evidence exports can still
-                expose captured values. Choose a Redacted report to omit card-derived values and notes.
+            <p>Analyze only cards you are authorized to inspect. Summary displays the full captured card number.
+                APDU details, decoded tags, clipboard copies and Full evidence exports can also
+                contain captured values. Choose a Redacted report to omit card-derived values and notes.
                 Review the remaining context before sharing a screenshot or diagnostic file.</p>
             <p>Logcat detail defaults to Sessions in the Google Play app. APDUs adds raw commands and
                 responses that can contain sensitive card data. History stays on the device and is

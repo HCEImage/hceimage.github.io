@@ -4,6 +4,22 @@ Repeatable validation procedures and retained execution evidence. Dated checkpoi
 their own stage, not a current capability promise. The technical contract remains authoritative;
 software checks, physical interoperability and host/certification acceptance are different gates.
 
+<a id="emv-022-guide-publication"></a>
+## Analyzer 0.2.2 guide publication — 2026-12-01
+
+The owner confirmed production availability and authorized publishing the prepared site.
+Website commit `84a12b965d4637eaa24371bffe0fee76ef281f1d` passed the
+[GitHub Pages deployment](https://github.com/HCEImage/hceimage.github.io/actions/runs/46620440692).
+The public Analyzer guide now documents the new Summary, structured tag interpretations and
+offline references. The public privacy page matches the Analyzer's disclosure of the full
+captured card number in Summary.
+
+All 29 public files fetched from their canonical HTTPS routes match the deployment byte for byte.
+All 14 current and released application destinations resolve, and all 59 prior HTML fragment IDs
+are preserved. The public Play Website and Privacy Policy links resolve for all six locales.
+Each public locale serves version 0.2.2 and the same eight prepared JPEGs in order. The public
+descriptions and release notes match their prepared localized text.
+
 ## Analyzer 0.2.2 site preparation — 2026-12-01
 
 The prepared guide follows the 0.2.2 result layout. Summary shows the full captured card number.

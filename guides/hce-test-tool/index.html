@@ -7,7 +7,7 @@
     <meta name="description" content="Use HCE Test Tool to emulate synthetic EMV contactless card profiles, inspect APDU exchanges and validate controlled terminal tests.">
     <meta name="theme-color" content="#111318">
     <link rel="canonical" href="https://hceimage.github.io/guides/hce-test-tool/">
-    <link rel="stylesheet" href="/assets/styles.css?v=20261119-3">
+    <link rel="stylesheet" href="/assets/styles.css?v=20261201-1">
     <title>HCE Test Tool developer guide · HCEImage</title>
 </head>
 <body>
@@ -97,6 +97,24 @@
                 </figure>
             </div>
             <p class="media-caption">Open any screen at full size. These real UI captures use a synthetic, single-presentation example with a 10 CZK input and profile defaults; they are not a recording of a physical payment or host authorization. Reader results depend on your test setup.</p>
+            <div class="result-walkthrough result-walkthrough--hce">
+                <h3 id="read-single-tap-result">What to look for after the tap</h3>
+                <div class="result-walkthrough-body">
+                    <figure>
+                        <a class="annotated-screen" href="/assets/hce-single-tap-result.jpg">
+                            <img src="/assets/hce-single-tap-result.jpg" alt="Open the full-size HCE result showing Summary, passed profile checks and the APDU exchange tab" width="1080" height="1920" loading="lazy">
+                            <span class="screen-marker screen-marker--1" aria-hidden="true">1</span>
+                            <span class="screen-marker screen-marker--2" aria-hidden="true">2</span>
+                            <span class="screen-marker screen-marker--3" aria-hidden="true">3</span>
+                        </a>
+                    </figure>
+                    <ol>
+                        <li><strong>Find the result.</strong> In History, open the saved session and look at the status on <strong>Summary</strong>. Here, Completed means the emulation sequence finished.</li>
+                        <li><strong>Check what passed.</strong> <strong>Profile checks passed</strong> refers to the observed exchange on the emulated card side. Check the terminal separately for authorization.</li>
+                        <li><strong>Open the evidence.</strong> Switch to <strong>APDU exchange</strong> and tap an entry. Use its <strong>Command</strong> and <strong>Response</strong> tabs to inspect the decoded detail.</li>
+                    </ol>
+                </div>
+            </div>
             <p><strong>If reading stops:</strong> inspect the saved APDUs and stop reason. Check NFC, antenna position, the reader's application and CVM configuration, and matching test credentials. Start a fresh test only after reviewing the evidence; do not change keys just to hide a reader or host limitation.</p>
             <details class="guide-details">
                 <summary>Profile selection, PIN and security details</summary>

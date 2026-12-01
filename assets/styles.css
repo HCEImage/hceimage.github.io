@@ -261,6 +261,42 @@ a:hover { text-decoration-thickness: 0.12em; }
 .walkthrough-gallery img { display: block; width: 100%; height: auto; border: 1px solid var(--outline); border-radius: var(--radius-inner); }
 .walkthrough-gallery figcaption { color: var(--text-muted); font-size: var(--type-small); line-height: 1.5; }
 .walkthrough-gallery figcaption strong { display: block; margin-block-end: var(--space-1); color: var(--text); }
+.result-walkthrough {
+    padding: var(--card-padding);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+}
+.result-walkthrough-body {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+    margin-block-start: var(--space-4);
+}
+.annotated-screen { position: relative; display: block; border-radius: var(--radius-inner); }
+.annotated-screen img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.screen-marker {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--button-background);
+    color: var(--button-content);
+    font-size: var(--type-small);
+    font-weight: 700;
+    line-height: 1;
+}
+.result-walkthrough--hce .screen-marker--1 { left: 90%; top: 29%; }
+.result-walkthrough--hce .screen-marker--2 { left: 90%; top: 63%; }
+.result-walkthrough--hce .screen-marker--3 { left: 93%; top: 20%; }
+.result-walkthrough--emv .screen-marker--1 { left: 90%; top: 22%; }
+.result-walkthrough--emv .screen-marker--2 { left: 73%; top: 38%; }
+.result-walkthrough--emv .screen-marker--3 { left: 69%; top: 83%; }
 .guide-contents { font-size: var(--type-small); }
 .guide-contents summary, .guide-details summary {
     width: fit-content;
@@ -384,5 +420,9 @@ a:hover { text-decoration-thickness: 0.12em; }
 }
 @media (max-width: 48rem) {
     .walkthrough-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 34rem) {
+    .result-walkthrough-body { grid-template-columns: 1fr; }
+    .result-walkthrough figure { width: min(100%, 12rem); margin-inline: auto; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

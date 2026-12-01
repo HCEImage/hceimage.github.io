@@ -7,7 +7,7 @@
     <meta name="description" content="Use EMV Card Analyzer for bounded contactless application reading, contextual APDU inspection, local reports and portable diagnostic traces.">
     <meta name="theme-color" content="#111318">
     <link rel="canonical" href="https://hceimage.github.io/guides/emv-card-analyzer/">
-    <link rel="stylesheet" href="/assets/styles.css?v=20261119-3">
+    <link rel="stylesheet" href="/assets/styles.css?v=20261201-1">
     <title>EMV Card Analyzer developer guide · HCEImage</title>
 </head>
 <body>
@@ -98,6 +98,24 @@
                 </figure>
             </div>
             <p class="media-caption">Open any screen at full size. These screens show a simulated analysis using synthetic data. Your card's applications, data and findings can differ.</p>
+            <div class="result-walkthrough result-walkthrough--emv">
+                <h3 id="read-single-tap-result">What to look for after the tap</h3>
+                <div class="result-walkthrough-body">
+                    <figure>
+                        <a class="annotated-screen" href="/assets/emv-analysis-summary.jpg">
+                            <img src="/assets/emv-analysis-summary.jpg" alt="Open the full-size Analyzer result showing Analysis completed, two applications and the optional test note" width="1080" height="1920" loading="lazy">
+                            <span class="screen-marker screen-marker--1" aria-hidden="true">1</span>
+                            <span class="screen-marker screen-marker--2" aria-hidden="true">2</span>
+                            <span class="screen-marker screen-marker--3" aria-hidden="true">3</span>
+                        </a>
+                    </figure>
+                    <ol>
+                        <li><strong>Find the result.</strong> In Analyzer, look for <strong>Analysis completed</strong>. This means the supported read finished; it does not authenticate the card or approve a payment.</li>
+                        <li><strong>Check what was read.</strong> This single tap found two applications. Open <strong>Details</strong> next to one of them to see more about that application's read.</li>
+                        <li><strong>Open the evidence.</strong> Scroll down past the optional note to <strong>APDU exchange</strong>. Tap a row to inspect the captured <strong>Command</strong> and <strong>Response</strong>.</li>
+                    </ol>
+                </div>
+            </div>
             <p><strong>If reading stops:</strong> inspect the status and available findings. Check NFC and antenna position before starting a fresh analysis. Do not repeatedly present a card without reviewing the result; processing options can affect internal card counters.</p>
             <details class="guide-details"><summary>What the read includes</summary><div class="detail-content">
             <p>Analyzer discovers applications, selects supported candidates, requests processing options and reads advertised AFL records.</p>

@@ -145,16 +145,16 @@ def markdown_effective_date(value):
 
 
 def has_external_source_name(value):
-    """Public copy/downloads must not expose the private source-tool name."""
-    return re.search(r"btt|\bbrand\s+test\s+tool\b", value, re.IGNORECASE) is not None
+    """Public copy and downloads must not expose private source names."""
+    return re.search(r"btt|fime|\bbrand\s+test\s+tool\b", value, re.IGNORECASE) is not None
 
 
 def public_copy_errors(value):
     """Keep public HTML about shipped behavior, without product versions or roadmap status."""
     errors = []
+    value = html.unescape(value)
     if has_external_source_name(value):
         errors.append("external source name in public HTML")
-    value = html.unescape(value)
     if re.search(
         r"\becr\b|\bcash[\s-]*registers?\b|\bnexo\b|\blocal[\s-]+poi\b|\bpokladn\w*",
         value, re.IGNORECASE,
@@ -265,12 +265,12 @@ PUBLIC_ANCHORS = {
     "/": {"hero-title", "applications", "applications-title"},
     "/guides/": {"application-guides-title", "exchange-formats-title"},
     "/guides/hce-test-tool/": {
-        "development-profiles", "before-starting", "test-flow", "inspect-exchange",
+        "development-profiles", "before-starting", "test-flow", "read-single-tap-result", "inspect-exchange",
         "history-reports", "workspace-lifecycle", "security-data", "simulated-device-cvm",
         "import-profiles", "profile-format-title", "copy-profiles", "settings",
     },
     "/guides/emv-card-analyzer/": {
-        "before-starting", "analysis-flow", "contactless-support", "result-states",
+        "before-starting", "analysis-flow", "read-single-tap-result", "contactless-support", "result-states",
         "inspect-data", "diagnostic-findings", "response-timing", "workspace-lifecycle",
         "history-reports", "trace-format-title", "settings-safety", "data-safety",
     },

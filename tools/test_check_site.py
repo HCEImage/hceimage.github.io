@@ -119,12 +119,21 @@ class WalkthroughImageTest(unittest.TestCase):
 
 class PublicSourceNameTest(unittest.TestCase):
     def test_external_name_is_rejected_in_copy_paths_and_metadata(self):
-        for value in ("BTT", "btt", "BTT_CARD_IMAGE", "archive/Btt/profile.xml", "Brand Test Tool"):
-            self.assertTrue(has_external_source_name(value))
+        for value in (
+            "BTT", "btt", "BTT_CARD_IMAGE", "archive/Btt/profile.xml", "Brand Test Tool",
+            "FIME", "FiMe", "fime_profile.json", "FimeProfile", '{"description": "Imported from Fime"}',
+        ):
+            with self.subTest(value=value):
+                self.assertTrue(has_external_source_name(value))
         self.assertFalse(has_external_source_name('{"source":{"format":"CUSTOM"}}'))
 
 
 class PublicCopyTest(unittest.TestCase):
+    def test_external_name_is_rejected_after_entity_decoding(self):
+        self.assertIn("external source name in public HTML", public_copy_errors(
+            '<img src="/assets/&#70;IME_example.png">'
+        ))
+
     def test_cash_register_copy_and_metadata_are_rejected(self):
         for copy in (
             "ECR Test Tool", "Electronic cash register simulation", "cash-register simulators",
@@ -423,7 +432,10 @@ class ProfileGuidanceTest(unittest.TestCase):
         self.assertTrue(profile_guidance_errors({"testScenarios": [scenario]}))
 
     def test_setup_limits_and_public_source_names_are_checked(self):
-        for field, value in (("terminalSetup", []), ("knownLimitations", [""]), ("knownLimitations", ["BTT source"])):
+        for field, value in (
+            ("terminalSetup", []), ("knownLimitations", [""]),
+            ("knownLimitations", ["BTT source"]), ("knownLimitations", ["FIME source"]),
+        ):
             scenario = self.scenario()
             scenario[field] = value
             self.assertTrue(profile_guidance_errors({"testScenarios": [scenario]}))

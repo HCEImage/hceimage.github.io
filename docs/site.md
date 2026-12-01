@@ -106,6 +106,11 @@ Every thumbnail links directly to its full-size, unedited 1080 × 1920 native UI
 alternate text, intrinsic dimensions, lazy loading and shared responsive gallery/caption styling.
 Four columns become two on smaller screens without adding a carousel or JavaScript dependency.
 
+After each gallery, the result walkthrough reuses its Summary screenshot. Numbered HTML
+markers point to the result, the card-side checks or application details, and the place to
+open the exchange. The adjacent ordered list carries the same meaning without relying on
+the image. Keep the markers out of the original JPEG and preserve its full-size link.
+
 HCE images must use the same physical Mastercard No CVM / Signature profile as the written
 below-limit scenario, profile-default security and one presentation, not the two-tap Visa Mobile
 Play journey. Analyzer's result, timeline and response show one synthetic multi-application analysis;

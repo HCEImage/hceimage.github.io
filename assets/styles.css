@@ -253,6 +253,7 @@ a:hover { text-decoration-thickness: 0.12em; }
 .app-preview figcaption, .media-caption { color: var(--text-muted); font-size: var(--type-small); line-height: 1.5; }
 .media-caption { margin-block-start: var(--space-4); }
 .walkthrough-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.walkthrough-gallery.reference-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 32rem; }
 .walkthrough-gallery figure { display: grid; align-content: start; gap: var(--space-3); }
 .walkthrough-gallery a, .app-preview a { display: block; border-radius: var(--radius-inner); }
 .walkthrough-gallery a { transition: box-shadow 160ms ease; }

@@ -360,18 +360,19 @@ WALKTHROUGH_IMAGES = {
     "/guides/emv-card-analyzer/": (
         "/assets/emv-single-tap-ready.jpg", "/assets/emv-analysis-summary.jpg",
         "/assets/emv-apdu-exchange.jpg", "/assets/emv-apdu-response.jpg",
+        "/assets/emv-payment-applications.jpg", "/assets/emv-apdu-commands.jpg",
     ),
 }
 
 
 def walkthrough_image_errors(pages_by_route):
-    """Keep matching, full-size-linked native UI examples in both first-use guides."""
+    """Keep ordered, full-size-linked native UI examples in both guides."""
     errors = []
     for route, expected in WALKTHROUGH_IMAGES.items():
         page = pages_by_route.get(route)
         images = page.walkthrough_images if page else []
         if tuple(image[0] for image in images) != expected:
-            errors.append(f"Wrong single-presentation screenshot order: {route}")
+            errors.append(f"Wrong guide screenshot order: {route}")
         for source, link, alternate, width, height in images:
             if source != link or not alternate.strip() or (width, height) != ("1080", "1920"):
                 errors.append(f"Screenshot needs a full-size link, alt text and native dimensions: {route} {source}")

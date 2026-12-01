@@ -44,6 +44,7 @@
                 <a href="#diagnostic-findings">Diagnostic findings</a>
                 <a href="#contactless-support">Supported reading</a>
                 <a href="#response-timing">Response timing</a>
+                <a href="#offline-references">Offline references</a>
                 <a href="#workspace-lifecycle">Moving between screens</a>
                 <a href="#data-safety">Captured data safety</a>
                 <a href="/guides/hceimage-json/#analysis-trace">Analysis-trace format</a>
@@ -84,8 +85,8 @@
                     <figcaption><strong>1 · Prepare</strong>Open Analyzer before starting the read.</figcaption>
                 </figure>
                 <figure>
-                    <a href="/assets/emv-analysis-summary.jpg"><img src="/assets/emv-analysis-summary.jpg" alt="Completed synthetic analysis with two captured applications and masked card numbers" width="1080" height="1920" loading="lazy"></a>
-                    <figcaption><strong>2 · Review the result</strong>One presentation can read multiple applications.</figcaption>
+                    <a href="/assets/emv-analysis-summary.jpg"><img src="/assets/emv-analysis-summary.jpg" alt="Completed synthetic analysis with two applications and full sample card numbers" width="1080" height="1920" loading="lazy"></a>
+                    <figcaption><strong>2 · Review the result</strong>The sample shows two applications and their synthetic card numbers.</figcaption>
                 </figure>
                 <figure>
                     <a href="/assets/emv-apdu-exchange.jpg"><img src="/assets/emv-apdu-exchange.jpg" alt="APDU exchange timeline from the same completed analysis with ordered commands and responses" width="1080" height="1920" loading="lazy"></a>
@@ -96,7 +97,7 @@
                     <figcaption><strong>4 · Open a response</strong>Inspect the raw response and decoded fields.</figcaption>
                 </figure>
             </div>
-            <p class="media-caption">Open any screen at full size. These real UI captures use synthetic example data for a single analysis, not a recording of a physical card read. Your card's applications, data and diagnostic findings can differ.</p>
+            <p class="media-caption">Open any screen at full size. These screens show a simulated analysis using synthetic data. Your card's applications, data and findings can differ.</p>
             <p><strong>If reading stops:</strong> inspect the status and available findings. Check NFC and antenna position before starting a fresh analysis. Do not repeatedly present a card without reviewing the result; processing options can affect internal card counters.</p>
             <details class="guide-details"><summary>What the read includes</summary><div class="detail-content">
             <p>Analyzer discovers applications, selects supported candidates, requests processing options and reads advertised AFL records.</p>
@@ -127,16 +128,22 @@
                 <strong>Product</strong> identifies a known AID prefix and appears separately. For card number and
                 expiry, Summary uses the dedicated tags when available and can fill a missing field from valid
                 Track 2 equivalent data.</p>
-            <p>Each application starts with Payment scheme and any Product or Mode, followed by AID, RID,
-                the full Card number and Expiration date. Labels and values align in columns and stack
-                on narrow screens or at large text sizes. Full reports use the same identity order.</p>
-            <p>Open <strong>Details</strong> beside an application to expand its original labels and reading progress.
+            <p>Each application shows <strong>Payment scheme</strong> with its known Product and Mode,
+                then AID and the full captured Card number. Open <strong>Details</strong> to see RID,
+                Expiration date, the original application labels and reading progress. Full reports
+                include those identity fields in the same order.</p>
+            <p>Labels and values align in columns and can stack on narrow screens or at large text sizes.
                 Scroll below the result summary and optional note to <strong>APDU exchange</strong>.
                 Open an exchange to inspect its raw command and response with contextual decoding of
                 command headers, status words, BER-TLV and DOL fields. When the captured SELECT exchanges
                 establish clear boundaries, the timeline groups APDUs under numbered application headings
                 and keeps the original order and APDU numbers.
                 <strong>All tags</strong> browses the captured data offline.</p>
+            <p>In APDU detail and All tags, <strong>Interpretation</strong> shows decoded values alongside
+                their original hex. AFL ranges use one row per entry. AIP, TVR, TSI and AUC show set bits
+                with their positions. CVM Results shows method, condition and result where the context
+                supports decoding. Other supported scheme-specific fields, such as terminal qualifiers
+                and issuer application data, use structured rows. Full reports include these interpretations.</p>
             <p>For supported D-PAS Issuer Application Data (<code>9F10</code>) layouts with CVN
                 <code>15</code> or <code>16</code> (hexadecimal), APDU detail and Full reports decode the
                 documented issuer-data fields and card verification results. Unknown variants, reserved
@@ -149,6 +156,8 @@
         <section aria-labelledby="diagnostic-findings">
             <h2 id="diagnostic-findings">Review diagnostic findings</h2>
             <p>Analyzer checks the captured SELECT, GPO and record evidence for supported applications.
+                Findings identify issues such as a refused command, an invalid response, a missing
+                advertised record or insufficient evidence to assess a check.
                 Open <strong>Diagnostic findings</strong> in the result summary to see Error, Warning,
                 Information and Not evaluated observations. A finding can point to the source APDUs and
                 cite the reference procedure. APDU detail shows findings for that exchange.</p>
@@ -232,8 +241,30 @@
             <p>Settings shows NFC status and offers a shortcut to Android NFC settings. Keep screen on
                 and Stop analyzer after result are on by default. The optional Start timeout applies while
                 waiting for a card. History retains the newest 100 saved records by default and can keep
-                500, 1,000 or all records. Tag reference and APDU response codes are available offline.</p>
+                500, 1,000 or all records.</p>
             <p>Use the information icon on Analyzer, History or Settings for guidance specific to that screen. This guide describes reading, reviewing evidence, history and configuration. The separate analysis-trace specification covers file structure and import compatibility; it supplements rather than replaces the workflow guide.</p>
+        </section>
+        <section aria-labelledby="offline-references">
+            <h2 id="offline-references">Look up payment applications, APDUs and tags offline</h2>
+            <p>Open <strong>Settings → Data → References</strong>. Each catalogue has its own search.</p>
+            <ul>
+                <li><strong>Tag reference</strong> looks up tag definitions by code, name and context.</li>
+                <li><strong>Payment applications (AID/RID)</strong> looks up identifiers, scheme, reading
+                    support and whether fallback is configured. Filter by Reading, Conditional or Reference only.</li>
+                <li><strong>APDU commands</strong> looks up commands by code, name or description.
+                    Filter by ISO or EMV and check the definition source on each entry.</li>
+                <li><strong>APDU response codes</strong> looks up exact status words and status-word families.</li>
+            </ul>
+            <div class="walkthrough-gallery reference-gallery" role="group" aria-label="Offline reference examples">
+                <figure>
+                    <a href="/assets/emv-payment-applications.jpg"><img src="/assets/emv-payment-applications.jpg" alt="Payment applications lookup showing Cirrus reading support and fallback status" width="1080" height="1920" loading="lazy"></a>
+                    <figcaption><strong>Payment applications</strong>Look up Cirrus and review the reader's support and fallback status.</figcaption>
+                </figure>
+                <figure>
+                    <a href="/assets/emv-apdu-commands.jpg"><img src="/assets/emv-apdu-commands.jpg" alt="APDU commands lookup showing GET PROCESSING OPTIONS and its EMV scope" width="1080" height="1920" loading="lazy"></a>
+                    <figcaption><strong>APDU commands</strong>Search for <code>80 A8</code> to find GET PROCESSING OPTIONS.</figcaption>
+                </figure>
+            </div>
         </section>
         <section aria-labelledby="data-safety">
             <h2 id="data-safety">Handle captured card data carefully</h2>

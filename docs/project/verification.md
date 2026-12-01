@@ -4,6 +4,24 @@ Repeatable validation procedures and retained execution evidence. Dated checkpoi
 their own stage, not a current capability promise. The technical contract remains authoritative;
 software checks, physical interoperability and host/certification acceptance are different gates.
 
+## Analyzer 0.2.2 site preparation — 2026-12-01
+
+The prepared guide follows the 0.2.2 result layout. Summary shows the full captured card number.
+Details shows RID, expiry and reading progress. APDU detail, All tags and Full reports describe the
+structured interpretations. A new offline references section covers all four catalogues and shows
+Payment applications and APDU commands. The updated screenshots came from the isolated Samsung
+capture with in-memory synthetic data. Both example card numbers fail the Luhn check.
+
+The Analyzer privacy mirror describes full card-number visibility and Redacted report omissions.
+The policy effective date, public routes and app-linked fragments are retained. The public Play
+listing links to the expected Website and Privacy Policy. The app guidance fragments for Analyzer,
+History and Settings and the analysis-trace fragment resolved on the public site.
+
+The site checker passed for 7 pages, 140 local references, 4 profile envelopes and 2 policy mirrors.
+All 52 checker tests passed. The new reference gallery rendered at 390 px and 1280 px in Chrome,
+with both screenshots loaded and no horizontal overflow. The changes are staged locally for
+publication with 0.2.2 availability.
+
 ## Prepared EMV result-display copy — 2026-11-20
 
 The owner requests full-PAN Summary without an eye action and aligned result parameters in EMV.

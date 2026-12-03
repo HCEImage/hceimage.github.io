@@ -16,5 +16,7 @@ grid so the letter stays readable at its smallest size. All masters are scalable
 independent of installed fonts, and transparent outside the artwork. Use these
 masters on light surfaces.
 
-These are repository sources, not deployed website assets. The website header,
-favicon, and app-specific icons are unchanged. GitHub Pages excludes `docs/`.
+GitHub Pages excludes `docs/`. The website uses palette-adapted copies for its
+[header wordmark](../../assets/brand/hceimage-wordmark.svg) and
+[browser favicon](../../assets/brand/hceimage-icon.svg). The chip outlines and letter
+shapes match these masters. Application icons are separate and unchanged.

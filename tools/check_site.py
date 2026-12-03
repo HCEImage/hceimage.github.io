@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate the static site without network access or third-party dependencies.
 
-Checks local destinations/anchors, heading identity, JSON illustrations/downloads and
+Checks local destinations/anchors, shared branding, JSON illustrations/downloads and
 privacy-policy mirrors in sibling application repositories. It never publishes content.
 """
 
@@ -35,6 +35,11 @@ class Page(HTMLParser):
         self.json_examples = []
         self.policy = []
         self.effective_date = []
+        self.brand_links = []
+        self.brand_images = []
+        self.favicons = []
+        self._site_header = False
+        self._brand_link = False
         self._effective_date = False
         self._policy_depth = 0
         self._policy_header = False
@@ -44,8 +49,18 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
+        classes = attributes.get("class", "").split()
+        if tag == "header":
+            self._site_header = "site-header" in classes
         if tag == "a":
             self._image_link = attributes.get("href")
+            self._brand_link = self._site_header and "brand" in classes
+            if self._brand_link:
+                self.brand_links.append((attributes.get("href"), attributes.get("aria-label")))
+        if tag == "img" and self._brand_link:
+            self.brand_images.append(tuple(attributes.get(key) for key in ("src", "alt", "width", "height")))
+        if tag == "link" and "icon" in attributes.get("rel", "").split():
+            self.favicons.append(tuple(attributes.get(key) for key in ("href", "type", "sizes")))
         if tag == "div":
             if self._walkthrough_depth:
                 self._walkthrough_depth += 1
@@ -94,6 +109,7 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "a":
             self._image_link = None
+            self._brand_link = False
         if tag == "div" and self._walkthrough_depth:
             self._walkthrough_depth -= 1
         if tag == "nav":
@@ -101,6 +117,7 @@ class Page(HTMLParser):
         if tag == "ol":
             self._quick_start_list = False
         if tag == "header":
+            self._site_header = False
             self._policy_header = False
         if tag == "p":
             self._effective_date = False
@@ -124,6 +141,43 @@ class Page(HTMLParser):
             self.policy.append(data)
         if self._code is not None:
             self._code.append(data)
+
+
+BRAND_WORDMARK = "/assets/brand/hceimage-wordmark.svg"
+BRAND_FAVICON = "/assets/brand/hceimage-icon.svg"
+
+
+def brand_markup_errors(page):
+    """Keep a single accessible home link and the approved favicon on every page."""
+    errors = []
+    if page.brand_links != [("/", "HCEImage home")]:
+        errors.append("expected one accessible HCEImage home link in the header")
+    if page.brand_images != [(BRAND_WORDMARK, "", "185", "38")]:
+        errors.append("expected the shared wordmark with intrinsic dimensions and decorative alt text")
+    if page.favicons != [(BRAND_FAVICON, "image/svg+xml", "any")]:
+        errors.append("expected the shared H favicon")
+    return errors
+
+
+def svg_outlines(svg):
+    """Compare the vector geometry independently of the website's color rules."""
+    return svg.get("viewBox"), [
+        (path.get("d"), path.get("fill-rule"))
+        for path in svg.iter("{http://www.w3.org/2000/svg}path")
+    ]
+
+
+def brand_asset_errors(root):
+    errors = []
+    for url in (BRAND_WORDMARK, BRAND_FAVICON):
+        public = root / url.lstrip("/")
+        master = root / "docs" / "brand" / public.name
+        try:
+            if svg_outlines(ET.parse(public).getroot()) != svg_outlines(ET.parse(master).getroot()):
+                errors.append(f"{url}: vector geometry differs from the brand master")
+        except (OSError, ET.ParseError):
+            errors.append(f"{url}: missing or invalid brand SVG or master")
+    return errors
 
 
 def normalized_text(value):
@@ -475,6 +529,7 @@ def check_site(root):
     errors.extend(public_anchor_errors(pages_by_route))
     errors.extend(quick_start_errors(pages_by_route))
     errors.extend(walkthrough_image_errors(pages_by_route))
+    errors.extend(brand_asset_errors(root))
     errors.extend(application_target_errors(RELEASED_APPLICATION_TARGETS, pages_by_route))
     for app, source_path in APPLICATION_LINK_SOURCES:
         try:
@@ -497,6 +552,7 @@ def check_site(root):
     references = 0
     for path, page in pages.items():
         relative = path.relative_to(root)
+        errors.extend(f"{relative}: {issue}" for issue in brand_markup_errors(page))
         errors.extend(f"{relative}: {issue}" for issue in public_copy_errors(path.read_text()))
         if page.h1_count != 1:
             errors.append(f"{relative}: expected one H1, found {page.h1_count}")

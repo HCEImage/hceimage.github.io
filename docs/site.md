@@ -88,10 +88,15 @@ reading column for application guides, the format reference and privacy policies
 stylesheet defines spacing for paragraphs, headings, lists, callouts, captions and sections;
 do not rely on browser-default margins or add page-specific offsets. Keep controls in download
 cards aligned across columns. Only wide tables and code blocks should scroll horizontally.
-Application icons preserve the distribution artwork. Use app-independent
-language for diagnostic boundaries. Public pages describe shipped behavior without application
-release numbers, private reference-tool names or roadmap copy. Use document schema numbers for
-file compatibility. GitHub Pages excludes repository documentation and validation tools.
+The shared header uses the [HCEImage wordmark](../assets/brand/hceimage-wordmark.svg)
+and all browser tabs use the [H favicon](../assets/brand/hceimage-icon.svg).
+Both invert the chip and its lettering between light and dark, preserving the
+outlines in [the brand masters](brand/README.md). The validator checks the header,
+favicon and outlines. Application icons preserve the distribution artwork.
+Use app-independent language for diagnostic boundaries. Public pages describe
+shipped behavior without application release numbers, private reference-tool
+names or roadmap copy. Use document schema numbers for file compatibility.
+GitHub Pages excludes repository documentation and validation tools.
 Both application guides and the JSON reference offer shortcut links under their introductions;
 keep the section anchors stable because the in-app guidance and public links use them.
 When changing the stylesheet, update its cache key consistently on all seven HTML pages.

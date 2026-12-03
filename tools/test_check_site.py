@@ -1,6 +1,7 @@
 """Small parser regressions; run with python3 -m unittest discover -s tools."""
 
 import unittest
+import xml.etree.ElementTree as ET
 
 from check_site import (
     GUIDANCE_TARGETS,
@@ -12,6 +13,7 @@ from check_site import (
     Page,
     application_target_errors,
     application_targets,
+    brand_markup_errors,
     example_download_errors,
     example_inventory_errors,
     guidance_target_errors,
@@ -25,6 +27,7 @@ from check_site import (
     quick_start_errors,
     quick_start_profile_errors,
     route_inventory_errors,
+    svg_outlines,
     walkthrough_image_errors,
 )
 
@@ -66,6 +69,35 @@ class SiteParserTest(unittest.TestCase):
             '<div class="policy-content"><h2>Scope</h2><p>No upload.</p></div>'
         )
         self.assertEqual("Local tool. Scope No upload.", normalized_text("".join(page.policy)))
+
+
+class BrandTest(unittest.TestCase):
+    header = (
+        '<header class="site-header"><a class="brand" href="/" aria-label="HCEImage home">'
+        '<img src="/assets/brand/hceimage-wordmark.svg" alt="" width="185" height="38">'
+        '</a></header>'
+    )
+    icon = '<link rel="icon" href="/assets/brand/hceimage-icon.svg" type="image/svg+xml" sizes="any">'
+
+    def test_shared_brand_markup(self):
+        self.assertEqual([], brand_markup_errors(Page(self.icon + self.header)))
+
+    def test_home_link_must_have_an_accessible_name(self):
+        page = Page(self.icon + self.header.replace(' aria-label="HCEImage home"', ""))
+        self.assertIn("accessible", brand_markup_errors(page)[0])
+
+    def test_favicon_must_not_be_replaced_by_an_app_icon(self):
+        page = Page(self.icon.replace("/assets/brand/hceimage-icon.svg", "/assets/hce-test-tool.png")
+                    + self.header)
+        self.assertEqual(["expected the shared H favicon"], brand_markup_errors(page))
+
+    def test_svg_comparison_ignores_palette_but_not_outline(self):
+        source = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">'
+        original = ET.fromstring(source + '<path fill="black" d="M0 0L1 1Z"/></svg>')
+        adapted = ET.fromstring(source + '<path fill="white" d="M0 0L1 1Z"/></svg>')
+        altered = ET.fromstring(source + '<path fill="white" d="M0 0L2 2Z"/></svg>')
+        self.assertEqual(svg_outlines(original), svg_outlines(adapted))
+        self.assertNotEqual(svg_outlines(original), svg_outlines(altered))
 
 
 class WalkthroughImageTest(unittest.TestCase):
